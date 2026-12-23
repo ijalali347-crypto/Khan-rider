@@ -37,8 +37,8 @@ const SUPABASE_KEY="sb_publishable_0LIpUqxt0wjVxlmjOswCkQ_EHk3ZmDq";
 const RIDER_FEE=100;
 const AREA_POS={"hayatabad":[34.00,71.44],"saddar":[34.01,71.55],"university road":[34.01,71.49],"qissa khwani":[34.01,71.57],"board bazaar":[34.00,71.48],"kpk":[34.01,71.52],"mardan":[34.20,71.97],"swabi":[34.12,72.47],"charsadda":[34.15,71.73],"nowshera":[34.02,71.98],"kohat":[33.59,71.44],"abbottabad":[34.15,73.22],"swat":[35.22,72.42]};
 const AREAS=["Hayatabad","Saddar","University Road","Qissa Khwani","Board Bazaar","Mardan","Swabi","Charsadda","Nowshera","Kohat","Abbottabad","Swat"];
-const T={en:{sub:"Shopping Store KPK deliveries",orders:"Orders",mine:"My Delivery",earn:"Earnings",me:"Profile",login:"Rider Login",name:"Your name",phone:"Mobile number",email:"Email",pass:"Password",area:"Your area (where you are now)",vehicle:"Vehicle",bike:"Motorbike",cycle:"Bicycle",car:"Car",go:"Login / Create account",stay:"Stay logged in on this device — no password again unless you log out.",online:"You are ONLINE",offline:"You are OFFLINE",radius:"Order distance",near:"Nearby orders",none:"No order near you right now. Shop must accept (pack) the order first, then it comes here.",accept:"Accept delivery — earn Rs 100",pickup:"Pickup from shop",drop:"Drop to customer",collect:"Collect cash (COD)",earn100:"Your earning",items:"Items",away:"km from you",trip:"km trip",nav:"🧭 Navigate",call:"📞 Call customer",picked:"📦 Picked up from shop",delivered:"✅ Delivered — cash collected",active:"Active delivery",noactive:"No active delivery. Accept an order first.",today:"Today",total:"Total",done:"Delivered",history:"Delivery history",logout:"Logout",install:"📲 Install KHAN Rider",installDone:"App installed ✅ Open it from your home screen",fill:"Please fill name, mobile, email and password",welcome:"Welcome",accepted:"Delivery accepted! Go to pickup.",gotit:"Picked up! Now go to customer.",doneMsg:"Delivered ✅ Rs 100 earned",demo:"Demo order",refresh:"↻ Refresh",shopReady:"Shop packed — ready for rider",finishFirst:"Finish your current delivery first. Next booking will show after that.",taken:"Another rider already accepted this order.",goMine:"🛵 Go to my delivery",claiming:"Accepting…"},
-ur:{sub:"شاپنگ اسٹور خیبر پختونخوا ڈیلیوری",orders:"آرڈر",mine:"میری ڈیلیوری",earn:"کمائی",me:"پروفائل",login:"رائیڈر لاگ اِن",name:"آپ کا نام",phone:"موبائل نمبر",email:"ای میل",pass:"پاس ورڈ",area:"آپ کا علاقہ (ابھی کہاں ہیں)",vehicle:"گاڑی",bike:"موٹر سائیکل",cycle:"سائیکل",car:"کار",go:"لاگ اِن / اکاؤنٹ بنائیں",stay:"اس موبائل پر لاگ اِن محفوظ رہے گا — لاگ آؤٹ تک پاس ورڈ دوبارہ نہیں۔",online:"آپ آن لائن ہیں",offline:"آپ آف لائن ہیں",radius:"آرڈر کا فاصلہ",near:"قریبی آرڈر",none:"ابھی قریب کوئی آرڈر نہیں۔ پہلے دکان آرڈر قبول (پیک) کرے گی، پھر یہاں آئے گا۔",accept:"ڈیلیوری قبول کریں — 100 روپے کمائیں",pickup:"دکان سے اٹھائیں",drop:"گاہک کو دیں",collect:"نقد رقم لیں",earn100:"آپ کی کمائی",items:"سامان",away:"کلومیٹر آپ سے",trip:"کلومیٹر سفر",nav:"🧭 راستہ دیکھیں",call:"📞 گاہک کو کال",picked:"📦 دکان سے اٹھا لیا",delivered:"✅ ڈیلیور ہو گیا — رقم مل گئی",active:"جاری ڈیلیوری",noactive:"کوئی جاری ڈیلیوری نہیں۔ پہلے آرڈر قبول کریں۔",today:"آج",total:"کل",done:"ڈیلیور",history:"ڈیلیوری کی تاریخ",logout:"لاگ آؤٹ",install:"📲 KHAN Rider انسٹال کریں",installDone:"ایپ انسٹال ہو گئی ✅ ہوم اسکرین سے کھولیں",fill:"نام، موبائل، ای میل اور پاس ورڈ لکھیں",welcome:"خوش آمدید",accepted:"ڈیلیوری قبول ہو گئی! دکان جائیں۔",gotit:"اٹھا لیا! اب گاہک کے پاس جائیں۔",doneMsg:"ڈیلیور ہو گیا ✅ 100 روپے کمائے",demo:"ڈیمو آرڈر",refresh:"↻ تازہ کریں",shopReady:"دکان نے پیک کر دیا — رائیڈر کے لیے تیار"}};
+const T={en:{sub:"Shopping Store KPK deliveries",orders:"Orders",mine:"My Delivery",earn:"Earnings",me:"Profile",login:"Rider Login",name:"Your name",phone:"Mobile number",email:"Email",pass:"Password",area:"Your area (where you are now)",vehicle:"Vehicle",bike:"Motorbike",cycle:"Bicycle",car:"Car",go:"Login / Create account",stay:"Stay logged in on this device — no password again unless you log out.",online:"You are ONLINE",offline:"You are OFFLINE",radius:"Order distance",near:"Nearby orders",none:"No order near you right now. Shop must accept (pack) the order first, then it comes here.",accept:"Accept delivery — earn Rs 100",pickup:"Pickup from shop",drop:"Drop to customer",collect:"Collect cash (COD)",earn100:"Your earning",items:"Items",away:"km from you",trip:"km trip",nav:"🧭 Navigate",call:"📞 Call customer",picked:"📦 Picked up from shop",delivered:"✅ Delivered — cash collected",active:"Active delivery",noactive:"No active delivery. Accept an order first.",today:"Today",total:"Total",done:"Delivered",history:"Delivery history",logout:"Logout",install:"📲 Install KHAN Rider",installDone:"App installed ✅ Open it from your home screen",fill:"Please fill name, mobile, email and password",welcome:"Welcome",accepted:"Delivery accepted! Go to pickup.",gotit:"Picked up! Now go to customer.",doneMsg:"Delivered ✅ Rs 100 earned",demo:"Demo order",refresh:"↻ Refresh",shopReady:"Shop packed — ready for rider",finishFirst:"Finish your current delivery first. Next booking will show after that.",taken:"Another rider already accepted this order.",goMine:"🛵 Go to my delivery",forgot:"Forgot password?",resetTitle:"Reset password",resetNote:"Write your account email. We will send a reset link to your email. Open the link and set a new password.",sendReset:"Send reset link",resetSent:"Reset link sent ✅ Check your email inbox (and Spam). Open the link to set a new password.",resetRate:"Too many reset emails sent. Please wait 1 hour, then try once again. Do not tap again and again.",resetWait:"Please wait 1 minute before sending again.",resetBadEmail:"Please write a correct email.",resetFail:"Could not send reset link. Check internet and email, then try again.",newPass:"New password",confirmPass:"Write new password again",setPass:"Set new password",passMismatch:"Both passwords are not the same.",resetDone:"Password changed ✅ Now login with your new password.",resetExpired:"This reset link is old or expired. Please send a new reset link.",backLogin:"Back to login",sending:"Sending…",pass6:"Password must be at least 6 characters",noNet:"No internet connection. Check internet and try again.",claiming:"Accepting…"},
+ur:{sub:"شاپنگ اسٹور خیبر پختونخوا ڈیلیوری",orders:"آرڈر",mine:"میری ڈیلیوری",earn:"کمائی",me:"پروفائل",login:"رائیڈر لاگ اِن",name:"آپ کا نام",phone:"موبائل نمبر",email:"ای میل",pass:"پاس ورڈ",area:"آپ کا علاقہ (ابھی کہاں ہیں)",vehicle:"گاڑی",bike:"موٹر سائیکل",cycle:"سائیکل",car:"کار",go:"لاگ اِن / اکاؤنٹ بنائیں",stay:"اس موبائل پر لاگ اِن محفوظ رہے گا — لاگ آؤٹ تک پاس ورڈ دوبارہ نہیں۔",online:"آپ آن لائن ہیں",offline:"آپ آف لائن ہیں",radius:"آرڈر کا فاصلہ",near:"قریبی آرڈر",none:"ابھی قریب کوئی آرڈر نہیں۔ پہلے دکان آرڈر قبول (پیک) کرے گی، پھر یہاں آئے گا۔",accept:"ڈیلیوری قبول کریں — 100 روپے کمائیں",pickup:"دکان سے اٹھائیں",drop:"گاہک کو دیں",collect:"نقد رقم لیں",earn100:"آپ کی کمائی",items:"سامان",away:"کلومیٹر آپ سے",trip:"کلومیٹر سفر",nav:"🧭 راستہ دیکھیں",call:"📞 گاہک کو کال",picked:"📦 دکان سے اٹھا لیا",delivered:"✅ ڈیلیور ہو گیا — رقم مل گئی",active:"جاری ڈیلیوری",noactive:"کوئی جاری ڈیلیوری نہیں۔ پہلے آرڈر قبول کریں۔",today:"آج",total:"کل",done:"ڈیلیور",history:"ڈیلیوری کی تاریخ",logout:"لاگ آؤٹ",install:"📲 KHAN Rider انسٹال کریں",installDone:"ایپ انسٹال ہو گئی ✅ ہوم اسکرین سے کھولیں",fill:"نام، موبائل، ای میل اور پاس ورڈ لکھیں",welcome:"خوش آمدید",accepted:"ڈیلیوری قبول ہو گئی! دکان جائیں۔",gotit:"اٹھا لیا! اب گاہک کے پاس جائیں۔",doneMsg:"ڈیلیور ہو گیا ✅ 100 روپے کمائے",demo:"ڈیمو آرڈر",refresh:"↻ تازہ کریں",shopReady:"دکان نے پیک کر دیا — رائیڈر کے لیے تیار"},forgot:"پاس ورڈ بھول گئے؟",resetTitle:"پاس ورڈ دوبارہ بنائیں",resetNote:"اپنے اکاؤنٹ کی ای میل لکھیں۔ ہم ای میل پر ری سیٹ لنک بھیجیں گے۔ لنک کھول کر نیا پاس ورڈ بنائیں۔",sendReset:"ری سیٹ لنک بھیجیں",resetSent:"ری سیٹ لنک بھیج دیا ✅ اپنی ای میل دیکھیں (Spam بھی)۔ لنک کھول کر نیا پاس ورڈ بنائیں۔",resetRate:"بہت زیادہ ری سیٹ ای میل بھیج دی گئی ہیں۔ 1 گھنٹہ انتظار کریں، پھر ایک بار کوشش کریں۔ بار بار نہ دبائیں۔",resetWait:"دوبارہ بھیجنے سے پہلے 1 منٹ انتظار کریں۔",resetBadEmail:"صحیح ای میل لکھیں۔",resetFail:"ری سیٹ لنک نہیں بھیجا جا سکا۔ انٹرنیٹ اور ای میل چیک کر کے دوبارہ کوشش کریں۔",newPass:"نیا پاس ورڈ",confirmPass:"نیا پاس ورڈ دوبارہ لکھیں",setPass:"نیا پاس ورڈ بنائیں",passMismatch:"دونوں پاس ورڈ ایک جیسے نہیں ہیں۔",resetDone:"پاس ورڈ بدل گیا ✅ اب نئے پاس ورڈ سے لاگ اِن کریں۔",resetExpired:"یہ ری سیٹ لنک پرانا یا ختم ہو گیا ہے۔ نیا ری سیٹ لنک بھیجیں۔",backLogin:"لاگ اِن پر واپس",sending:"بھیجا جا رہا ہے…",pass6:"پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے",noNet:"انٹرنیٹ نہیں ہے۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔"};
 let lang=localStorage.getItem("khanRiderLang")||"en";
 let rider=JSON.parse(localStorage.getItem("khanRiderSession")||"null");
 let online=localStorage.getItem("khanRiderOnline")==="1";
@@ -80,6 +80,35 @@ async function refreshAuth(){try{const s=JSON.parse(localStorage.getItem("khanRi
   if(s.expires_at&&s.expires_at>Math.floor(Date.now()/1000)+60)return true;
   const r=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.refresh_token})});const j=await r.json().catch(()=>({}));
   if(j.access_token){localStorage.setItem("khanRiderToken",j.access_token);localStorage.setItem("khanRiderAuth",JSON.stringify({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),user_id:j.user?.id||s.user_id}));return true}}catch(e){}return false}
+
+/* v4: Forgot / reset password via Supabase email link. */
+let showForgot=false,recoveryToken=null,resetMsg="";
+window.openForgot=()=>{showForgot=true;resetMsg="";render();const e=$("rEmail");const f=$("fEmail");if(f&&e&&e.value)f.value=e.value};
+window.closeForgot=()=>{showForgot=false;resetMsg="";render()};
+window.sendReset=async()=>{const t=T[lang],email=($("fEmail")?.value||"").trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){resetMsg=t.resetBadEmail;render();return}
+ const last=+localStorage.getItem("khanRiderResetAt")||0;if(Date.now()-last<60000){resetMsg=t.resetWait;render();return}
+ const btn=$("fBtn");if(btn){btn.disabled=true;btn.textContent=t.sending}
+ try{const redirect=location.origin+location.pathname;
+  const r=await fetch(SUPABASE_URL+"/auth/v1/recover?redirect_to="+encodeURIComponent(redirect),{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email})});
+  const j=await r.json().catch(()=>({}));const err=String((j&&(j.error_description||j.msg||j.message||j.error))||"").toLowerCase();
+  if(r.ok){localStorage.setItem("khanRiderResetAt",String(Date.now()));resetMsg=t.resetSent}
+  else if(r.status===429||err.includes("rate")||err.includes("limit")||err.includes("too many")){localStorage.setItem("khanRiderResetAt",String(Date.now()));resetMsg=t.resetRate}
+  else resetMsg=t.resetFail;
+ }catch(e){resetMsg=t.noNet}
+ render();const f=$("fEmail");if(f)f.value=email};
+function handleRecovery(){try{const h=new URLSearchParams(location.hash.replace(/^#/,""));
+ if(h.get("error")||h.get("error_description")){history.replaceState(null,"",location.pathname+location.search);showForgot=true;resetMsg=T[lang].resetExpired}
+ else if(h.get("type")==="recovery"&&h.get("access_token"))recoveryToken=h.get("access_token")}catch(e){}}
+window.submitNewPassword=async()=>{const t=T[lang],a=$("nPass").value,b=$("nPass2").value;
+ if(a.length<6){resetMsg=t.pass6;render();return}if(a!==b){resetMsg=t.passMismatch;render();return}
+ if(!recoveryToken){resetMsg=t.resetExpired;showForgot=true;render();return}
+ const btn=$("nBtn");if(btn){btn.disabled=true;btn.textContent=t.sending}
+ try{const r=await fetch(SUPABASE_URL+"/auth/v1/user",{method:"PUT",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+recoveryToken,"Content-Type":"application/json"},body:JSON.stringify({password:a})});
+  if(r.ok){recoveryToken=null;showForgot=false;resetMsg="";history.replaceState(null,"",location.pathname);render();toast(t.resetDone);return}
+  resetMsg=t.resetExpired;recoveryToken=null;showForgot=true;
+ }catch(e){resetMsg=t.noNet}
+ render()};
 window.doLogin=async()=>{const t=T[lang],name=$("rName").value.trim(),phone=$("rPhone").value.trim(),email=$("rEmail").value.trim(),pass=$("rPass").value;
   if(!name||!phone||!email||!pass)return toast(t.fill);
   const supa=await supaAuth(email,pass,{role:"rider",name,phone});
@@ -144,6 +173,16 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
   document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t[el.dataset.i]);
   $("nav").style.display=rider?"flex":"none";
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===curTab));
+  if(recoveryToken){$("app").innerHTML=`<div class="card"><h2>🔑 ${t.resetTitle}</h2>${resetMsg?`<p style="color:#b42318;font-weight:800">${esc(resetMsg)}</p>`:""}
+   <label>${t.newPass}</label><input id="nPass" type="password" autocomplete="new-password" minlength="6" placeholder="••••••">
+   <label>${t.confirmPass}</label><input id="nPass2" type="password" autocomplete="new-password" minlength="6" placeholder="••••••">
+   <button class="btn" id="nBtn" onclick="submitNewPassword()">${t.setPass}</button></div>
+   <p class="muted" style="text-align:center">KHAN Rider v4 • Shopping Store KPK</p>`;return}
+  if(showForgot){$("app").innerHTML=`<div class="card"><h2>🔑 ${t.resetTitle}</h2><p class="muted">${t.resetNote}</p>${resetMsg?`<p style="color:#075c31;font-weight:800">${esc(resetMsg)}</p>`:""}
+   <label>${t.email}</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com">
+   <button class="btn" id="fBtn" onclick="sendReset()">${t.sendReset}</button>
+   <button class="btn alt" onclick="closeForgot()">${t.backLogin}</button></div>
+   <p class="muted" style="text-align:center">KHAN Rider v4 • Shopping Store KPK</p>`;return}
   if(!rider){$("app").innerHTML=`<div class="card"><h2>🛵 ${t.login}</h2>
   <label>${t.name}</label><input id="rName" autocomplete="name">
   <label>${t.phone}</label><input id="rPhone" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx">
@@ -151,9 +190,9 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
   <label>${t.pass}</label><input id="rPass" type="password" autocomplete="current-password">
   <label>${t.area}</label><select id="rArea">${AREAS.map(a=>`<option>${a}</option>`).join("")}</select>
   <label>${t.vehicle}</label><select id="rVehicle"><option value="bike">🏍️ ${t.bike}</option><option value="cycle">🚲 ${t.cycle}</option><option value="car">🚗 ${t.car}</option></select>
-  <button class="btn" onclick="doLogin()">${t.go}</button><p class="muted">🔒 ${t.stay}</p>
+  <button class="btn" onclick="doLogin()">${t.go}</button><button class="btn alt" onclick="openForgot()">🔑 ${t.forgot}</button><p class="muted">🔒 ${t.stay}</p>
   ${showInstall()?`<button class="btn alt" onclick="installApp()">${t.install}</button>`:""}</div>
-  <p class="muted" style="text-align:center">KHAN Rider v3 • Shopping Store KPK</p>`;return}
+  <p class="muted" style="text-align:center">KHAN Rider v4 • Shopping Store KPK</p>`;return}
   const act=active(),hist=orders.map(enrich).filter(o=>isMine(o)&&o.rider_status==="delivered");
   const today=hist.filter(o=>String(o.delivered_at||"").slice(0,10)===new Date().toISOString().slice(0,10));
   let h=`<div class="card"><div class="switch"><div><span class="dot ${online?"on":""}"></span> <b>${online?t.online:t.offline}</b><br><span class="muted">${esc(rider.name)} • ${esc(rider.area)}</span></div>
@@ -180,9 +219,10 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
   if(curTab==="me"){h+=`<div class="card"><h3>👤 ${esc(rider.name)}</h3><p>${esc(rider.phone)}<br>${esc(rider.email)}<br>${esc(rider.area)} • ${esc(rider.vehicle)}</p>
     ${showInstall()?`<button class="btn alt" onclick="installApp()">${t.install}</button>`:""}
     <button class="btn warn" onclick="logout()">${t.logout}</button></div>`}
-  h+=`<p class="muted" style="text-align:center">KHAN Rider v3 ${demoMode?"• Demo":"• Supabase ✅"}</p>`;
+  h+=`<p class="muted" style="text-align:center">KHAN Rider v4 ${demoMode?"• Demo":"• Supabase ✅"}</p>`;
   $("app").innerHTML=h}
+handleRecovery();
 (async()=>{await refreshAuth();if(rider)await fetchOrders();render();
   setInterval(async()=>{if(rider&&online&&!document.hidden){await fetchOrders();render()}},20000)})();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=3").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=4").catch(()=>{});
 </script></body></html>
