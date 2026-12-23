@@ -37,3 +37,13 @@ create index if not exists khan_orders_rider_idx on public.khan_orders (status, 
 -- riders read packed orders, rider updates assignment/status.
 drop policy if exists "khan orders rider read" on public.khan_orders;
 create policy "khan orders rider read" on public.khan_orders for select using (true);
+
+-- v3 (2026-12-23): one active booking per rider, enforced in database.
+-- App already claims atomically (conditional update: status='packed' and
+-- rider_status is null) and checks for an existing active booking, so it
+-- works without this; run this once for the hard guarantee.
+-- If it errors, a rider already has 2 active orders in the table: finish/
+-- cancel the extra one, then run again.
+create unique index if not exists khan_orders_one_active_rider
+  on public.khan_orders (rider_phone)
+  where rider_status in ('accepted','picked') and rider_phone is not null;
