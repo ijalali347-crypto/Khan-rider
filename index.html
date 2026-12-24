@@ -143,7 +143,7 @@ window.refresh=async()=>{await fetchOrders();render()};
 const isMine=o=>o._mine||(rider&&(o.rider_phone===rider.phone||o.rider_name===rider.name));
 const active=()=>orders.map(enrich).find(o=>isMine(o)&&["accepted","picked"].includes(o.rider_status)&&!["cancelled","delivered"].includes(o.status));
 const available=()=>active()?[]:orders.map(enrich).filter(o=>o.status==="packed"&&!o.rider_status&&!o._claiming&&o._away<=radius).sort((a,b)=>a._away-b._away);
-/* v9: live GPS sharing — only while an order is accepted/picked, stops + clears on delivered */
+/* v10: live GPS sharing — only while an order is accepted/picked, stops + clears on delivered */
 let _geoWatch=null,_geoOrder=null,_geoLast=0,_geoOk=false,_geoErr=false;
 function stopLocSharing(clear){if(_geoWatch!=null&&navigator.geolocation)navigator.geolocation.clearWatch(_geoWatch);_geoWatch=null;const oid=_geoOrder;_geoOrder=null;_geoOk=false;
  if(clear&&oid){const o=orders.find(x=>x.id===oid);if(o&&!o.demo)patchOrder(o,{rider_lat:null,rider_lng:null,rider_loc_at:null},"&rider_phone=eq."+encodeURIComponent(rider?rider.phone:""))}}
@@ -208,12 +208,12 @@ function render(){const t=T[lang];const ab=document.getElementById("adminBtn");i
    <label>${t.newPass}</label><input id="nPass" type="password" autocomplete="new-password" minlength="6" placeholder="••••••">
    <label>${t.confirmPass}</label><input id="nPass2" type="password" autocomplete="new-password" minlength="6" placeholder="••••••">
    <button class="btn" id="nBtn" onclick="submitNewPassword()">${t.setPass}</button></div>
-   <p class="muted" style="text-align:center">KHAN Rider v9 • Shopping Store KPK</p>`;return}
+   <p class="muted" style="text-align:center">KHAN Rider v10 • Shopping Store KPK</p>`;return}
   if(showForgot){$("app").innerHTML=`<div class="card"><h2>🔑 ${t.resetTitle}</h2><p class="muted">${t.resetNote}</p>${resetMsg?`<p style="color:#075c31;font-weight:800">${esc(resetMsg)}</p>`:""}
    <label>${t.email}</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com">
    <button class="btn" id="fBtn" onclick="sendReset()">${t.sendReset}</button>
    <button class="btn alt" onclick="closeForgot()">${t.backLogin}</button></div>
-   <p class="muted" style="text-align:center">KHAN Rider v9 • Shopping Store KPK</p>`;return}
+   <p class="muted" style="text-align:center">KHAN Rider v10 • Shopping Store KPK</p>`;return}
   if(!rider){$("app").innerHTML=`<div class="card"><h2>🛵 ${t.login}</h2>
   <label>${t.name}</label><input id="rName" autocomplete="name">
   <label>${t.phone}</label><input id="rPhone" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx">
@@ -223,7 +223,7 @@ function render(){const t=T[lang];const ab=document.getElementById("adminBtn");i
   <label>${t.vehicle}</label><select id="rVehicle"><option value="bike">🏍️ ${t.bike}</option><option value="cycle">🚲 ${t.cycle}</option><option value="car">🚗 ${t.car}</option></select>
   <button class="btn" onclick="doLogin()">${t.go}</button><button class="btn alt" onclick="openForgot()">🔑 ${t.forgot}</button><p class="muted">🔒 ${t.stay}</p>
   ${showInstall()?`<button class="btn alt" onclick="installApp()">${t.install}</button>`:""}</div>
-  <p class="muted" style="text-align:center">KHAN Rider v9 • Shopping Store KPK</p>`;return}
+  <p class="muted" style="text-align:center">KHAN Rider v10 • Shopping Store KPK</p>`;return}
   const act=active(),hist=orders.map(enrich).filter(o=>isMine(o)&&o.rider_status==="delivered");
   const today=hist.filter(o=>String(o.delivered_at||"").slice(0,10)===new Date().toISOString().slice(0,10));
   let h=`<div class="card"><div class="switch"><div><span class="dot ${online?"on":""}"></span> <b>${online?t.online:t.offline}</b><br><span class="muted">${esc(rider.name)} • ${esc(rider.area)}</span></div>
@@ -250,7 +250,7 @@ function render(){const t=T[lang];const ab=document.getElementById("adminBtn");i
   if(curTab==="me"){h+=`<div class="card"><h3>👤 ${esc(rider.name)}</h3><p>${esc(rider.phone)}<br>${esc(rider.email)}<br>${esc(rider.area)} • ${esc(rider.vehicle)}</p>
     ${showInstall()?`<button class="btn alt" onclick="installApp()">${t.install}</button>`:""}
     <button class="btn warn" onclick="logout()">${t.logout}</button></div>`}
-  h+=`<p class="muted" style="text-align:center">KHAN Rider v9 ${demoMode?"• Demo":"• Supabase ✅"}</p>`;
+  h+=`<p class="muted" style="text-align:center">KHAN Rider v10 ${demoMode?"• Demo":"• Supabase ✅"}</p>`;
   $("app").innerHTML=h}
 handleRecovery();
 (async()=>{await refreshAuth();if(rider)await fetchOrders();render();
