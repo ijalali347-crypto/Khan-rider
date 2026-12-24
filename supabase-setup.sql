@@ -47,3 +47,8 @@ create policy "khan orders rider read" on public.khan_orders for select using (t
 create unique index if not exists khan_orders_one_active_rider
   on public.khan_orders (rider_phone)
   where rider_status in ('accepted','picked') and rider_phone is not null;
+
+-- v32/v9: rider live location (only while order accepted/picked; cleared on delivered)
+alter table public.khan_orders add column if not exists rider_lat double precision;
+alter table public.khan_orders add column if not exists rider_lng double precision;
+alter table public.khan_orders add column if not exists rider_loc_at timestamptz;
