@@ -185,7 +185,7 @@ window.delivered=async()=>{const o=active();if(!o)return;stopLocSharing(true);o.
   await patchOrder(o,{status:"delivered",rider_status:"delivered",delivered_at:o.delivered_at,rider_lat:null,rider_lng:null,rider_loc_at:null},"&rider_phone=eq."+encodeURIComponent(rider.phone));saveLocal();toast(T[lang].doneMsg);curTab="orders";await fetchOrders();render()};
 /* v2 install button: hide once installed (like KHAN Store) */
 let deferredInstall=null;
-function isStandalone(){try{return window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true||document.referrer.startsWith("android-app://")}catch(e){return false}}
+function isStandalone(){try{return window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.matchMedia("(display-mode: minimal-ui)").matches||navigator.standalone===true||document.referrer.startsWith("android-app://")}catch(e){return false}}
 function isInstalled(){if(isStandalone()){try{localStorage.setItem("khanRiderInstalled","1")}catch(e){}return true}try{return localStorage.getItem("khanRiderInstalled")==="1"}catch(e){return false}}
 function showInstall(){return !isInstalled()}
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;try{localStorage.removeItem("khanRiderInstalled")}catch(err){}render()});
@@ -208,12 +208,12 @@ function render(){const t=T[lang];const ab=document.getElementById("adminBtn");i
    <label>${t.newPass}</label><input id="nPass" type="password" autocomplete="new-password" minlength="6" placeholder="••••••">
    <label>${t.confirmPass}</label><input id="nPass2" type="password" autocomplete="new-password" minlength="6" placeholder="••••••">
    <button class="btn" id="nBtn" onclick="submitNewPassword()">${t.setPass}</button></div>
-   <p class="muted" style="text-align:center">KHAN Rider v11 • Shopping Store KPK</p>`;return}
+   <p class="muted" style="text-align:center">KHAN Rider v12 • Shopping Store KPK</p>`;return}
   if(showForgot){$("app").innerHTML=`<div class="card"><h2>🔑 ${t.resetTitle}</h2><p class="muted">${t.resetNote}</p>${resetMsg?`<p style="color:#075c31;font-weight:800">${esc(resetMsg)}</p>`:""}
    <label>${t.email}</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com">
    <button class="btn" id="fBtn" onclick="sendReset()">${t.sendReset}</button>
    <button class="btn alt" onclick="closeForgot()">${t.backLogin}</button></div>
-   <p class="muted" style="text-align:center">KHAN Rider v11 • Shopping Store KPK</p>`;return}
+   <p class="muted" style="text-align:center">KHAN Rider v12 • Shopping Store KPK</p>`;return}
   if(!rider){$("app").innerHTML=`<div class="card"><h2>🛵 ${t.login}</h2>
   <label>${t.name}</label><input id="rName" autocomplete="name">
   <label>${t.phone}</label><input id="rPhone" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx">
@@ -223,7 +223,7 @@ function render(){const t=T[lang];const ab=document.getElementById("adminBtn");i
   <label>${t.vehicle}</label><select id="rVehicle"><option value="bike">🏍️ ${t.bike}</option><option value="cycle">🚲 ${t.cycle}</option><option value="car">🚗 ${t.car}</option></select>
   <button class="btn" onclick="doLogin()">${t.go}</button><button class="btn alt" onclick="openForgot()">🔑 ${t.forgot}</button><p class="muted">🔒 ${t.stay}</p>
   ${showInstall()?`<button class="btn alt" onclick="installApp()">${t.install}</button>`:""}</div>
-  <p class="muted" style="text-align:center">KHAN Rider v11 • Shopping Store KPK</p>`;return}
+  <p class="muted" style="text-align:center">KHAN Rider v12 • Shopping Store KPK</p>`;return}
   const act=active(),hist=orders.map(enrich).filter(o=>isMine(o)&&o.rider_status==="delivered");
   const today=hist.filter(o=>String(o.delivered_at||"").slice(0,10)===new Date().toISOString().slice(0,10));
   let h=`<div class="card"><div class="switch"><div><span class="dot ${online?"on":""}"></span> <b>${online?t.online:t.offline}</b><br><span class="muted">${esc(rider.name)} • ${esc(rider.area)}</span></div>
@@ -250,10 +250,10 @@ function render(){const t=T[lang];const ab=document.getElementById("adminBtn");i
   if(curTab==="me"){h+=`<div class="card"><h3>👤 ${esc(rider.name)}</h3><p>${esc(rider.phone)}<br>${esc(rider.email)}<br>${esc(rider.area)} • ${esc(rider.vehicle)}</p>
     ${showInstall()?`<button class="btn alt" onclick="installApp()">${t.install}</button>`:""}
     <button class="btn warn" onclick="logout()">${t.logout}</button></div>`}
-  h+=`<p class="muted" style="text-align:center">KHAN Rider v11 ${demoMode?"• Demo":"• Supabase ✅"}</p>`;
+  h+=`<p class="muted" style="text-align:center">KHAN Rider v12 ${demoMode?"• Demo":"• Supabase ✅"}</p>`;
   $("app").innerHTML=h}
 handleRecovery();
 (async()=>{await refreshAuth();if(rider)await fetchOrders();render();
   setInterval(async()=>{if(rider&&!document.hidden){await fetchOrders();if(online)alertNewOrders(available());render()}},5000);document.addEventListener("visibilitychange",async()=>{if(rider&&!document.hidden){await fetchOrders();if(online)alertNewOrders(available());render()}})})();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=8").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=12").catch(()=>{});
 </script></body></html>
