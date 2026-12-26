@@ -54,17 +54,15 @@ let _seenAvail=null,_newIds=new Set(),_audioCtx=null;
 function unlockAudio(){try{if(!_audioCtx)_audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(_audioCtx.state==="suspended")_audioCtx.resume()}catch(e){}}
 addEventListener("pointerdown",unlockAudio,{passive:true});
 function beep(){try{unlockAudio();if(!_audioCtx)return;const t0=_audioCtx.currentTime;[880,1174,880].forEach((f,i)=>{const o=_audioCtx.createOscillator(),g=_audioCtx.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.25,t0+i*.22);g.gain.exponentialRampToValueAtTime(.001,t0+i*.22+.2);o.connect(g).connect(_audioCtx.destination);o.start(t0+i*.22);o.stop(t0+i*.22+.21)})}catch(e){}}
-window.enableAlerts=async()=>{unlockAudio();beep();try{if(navigator.vibrate)navigator.vibrate(120)}catch(e){}
- try{if("Notification"in window&&Notification.permission==="default")await Notification.requestPermission()}catch(e){}
- toast(T[lang][("Notification"in window&&Notification.permission==="denied")?"alertsBlocked":"alertsOn"]);render()};
+window.enableAlerts=async()=>{const r=await KhanPush.enable("rider");toast(r.msg);render()};
 function alertNewOrders(list){if(typeof active==="function"&&active())return;const ids=list.map(o=>o.id);
  if(_seenAvail===null){_seenAvail=new Set(ids);return}
  const fresh=list.filter(o=>!_seenAvail.has(o.id));_seenAvail=new Set(ids);
  if(!fresh.length||!online)return;
  fresh.forEach(o=>_newIds.add(o.id));setTimeout(()=>{fresh.forEach(o=>_newIds.delete(o.id));render()},60000);
- beep();try{if(navigator.vibrate)navigator.vibrate([250,120,250,120,400])}catch(e){}
+ if(window.KhanPush)KhanPush.ring(15);else beep();
  toast(T[lang].newOrder+" "+fresh.map(o=>o.id).join(", "));
- try{if("Notification"in window&&Notification.permission==="granted")new Notification("KHAN Rider 🛵",{body:T[lang].newOrder+" "+fresh[0].id,tag:"khan-"+fresh[0].id})}catch(e){}
+ if(window.KhanPush)KhanPush.notify("KHAN Rider 🛵 NEW DELIVERY",T[lang].newOrder+" "+fresh[0].id,"khan-"+fresh[0].id);
  if(curTab!=="orders"){curTab="orders"}}
 window.toggleLang=()=>{lang=lang==="en"?"ur":"en";localStorage.setItem("khanRiderLang",lang);render()};
 window.tab=t=>{curTab=t;render()};
@@ -155,7 +153,7 @@ function startLocSharing(o){if(!o||o.demo||!navigator.geolocation)return;if(_geo
 window.shareLocNow=()=>{const o=active();if(o){stopLocSharing(false);startLocSharing(o);toast(T[lang].locShare)}};
 function locBanner(){const o=active();if(!o)return"";if(_geoOrder!==o.id)startLocSharing(o);
  return `<div class="card" style="border:2px solid ${_geoErr?"#e8a13a":"#1d9e57"}"><b>${_geoErr?T[lang].locOff:T[lang].locShare}</b>${_geoErr?`<div style="height:8px"></div><button class="btn" onclick="shareLocNow()">${T[lang].locBtn}</button>`:""}</div>`}
-window.acceptOrder=async id=>{const o=orders.find(x=>x.id===id);const t=T[lang];if(!o||o._claiming)return;
+window.acceptOrder=async id=>{if(window.KhanPush)KhanPush.stopRing();const o=orders.find(x=>x.id===id);const t=T[lang];if(!o||o._claiming)return;
   if(active()){toast(t.finishFirst);curTab="mine";render();return}
   if(o.rider_status){toast(t.taken);await fetchOrders();render();return}
   o._claiming=true;render();
@@ -208,12 +206,12 @@ function render(){const t=T[lang];const ab=document.getElementById("adminBtn");i
    <label>${t.newPass}</label><input id="nPass" type="password" autocomplete="new-password" minlength="6" placeholder="••••••">
    <label>${t.confirmPass}</label><input id="nPass2" type="password" autocomplete="new-password" minlength="6" placeholder="••••••">
    <button class="btn" id="nBtn" onclick="submitNewPassword()">${t.setPass}</button></div>
-   <p class="muted" style="text-align:center">KHAN Rider v12 • Shopping Store KPK</p>`;return}
+   <p class="muted" style="text-align:center">KHAN Rider v13 • Shopping Store KPK</p>`;return}
   if(showForgot){$("app").innerHTML=`<div class="card"><h2>🔑 ${t.resetTitle}</h2><p class="muted">${t.resetNote}</p>${resetMsg?`<p style="color:#075c31;font-weight:800">${esc(resetMsg)}</p>`:""}
    <label>${t.email}</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com">
    <button class="btn" id="fBtn" onclick="sendReset()">${t.sendReset}</button>
    <button class="btn alt" onclick="closeForgot()">${t.backLogin}</button></div>
-   <p class="muted" style="text-align:center">KHAN Rider v12 • Shopping Store KPK</p>`;return}
+   <p class="muted" style="text-align:center">KHAN Rider v13 • Shopping Store KPK</p>`;return}
   if(!rider){$("app").innerHTML=`<div class="card"><h2>🛵 ${t.login}</h2>
   <label>${t.name}</label><input id="rName" autocomplete="name">
   <label>${t.phone}</label><input id="rPhone" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx">
@@ -223,7 +221,7 @@ function render(){const t=T[lang];const ab=document.getElementById("adminBtn");i
   <label>${t.vehicle}</label><select id="rVehicle"><option value="bike">🏍️ ${t.bike}</option><option value="cycle">🚲 ${t.cycle}</option><option value="car">🚗 ${t.car}</option></select>
   <button class="btn" onclick="doLogin()">${t.go}</button><button class="btn alt" onclick="openForgot()">🔑 ${t.forgot}</button><p class="muted">🔒 ${t.stay}</p>
   ${showInstall()?`<button class="btn alt" onclick="installApp()">${t.install}</button>`:""}</div>
-  <p class="muted" style="text-align:center">KHAN Rider v12 • Shopping Store KPK</p>`;return}
+  <p class="muted" style="text-align:center">KHAN Rider v13 • Shopping Store KPK</p>`;return}
   const act=active(),hist=orders.map(enrich).filter(o=>isMine(o)&&o.rider_status==="delivered");
   const today=hist.filter(o=>String(o.delivered_at||"").slice(0,10)===new Date().toISOString().slice(0,10));
   let h=`<div class="card"><div class="switch"><div><span class="dot ${online?"on":""}"></span> <b>${online?t.online:t.offline}</b><br><span class="muted">${esc(rider.name)} • ${esc(rider.area)}</span></div>
@@ -250,10 +248,10 @@ function render(){const t=T[lang];const ab=document.getElementById("adminBtn");i
   if(curTab==="me"){h+=`<div class="card"><h3>👤 ${esc(rider.name)}</h3><p>${esc(rider.phone)}<br>${esc(rider.email)}<br>${esc(rider.area)} • ${esc(rider.vehicle)}</p>
     ${showInstall()?`<button class="btn alt" onclick="installApp()">${t.install}</button>`:""}
     <button class="btn warn" onclick="logout()">${t.logout}</button></div>`}
-  h+=`<p class="muted" style="text-align:center">KHAN Rider v12 ${demoMode?"• Demo":"• Supabase ✅"}</p>`;
+  h+=`<p class="muted" style="text-align:center">KHAN Rider v13 ${demoMode?"• Demo":"• Supabase ✅"}</p>`;
   $("app").innerHTML=h}
 handleRecovery();
 (async()=>{await refreshAuth();if(rider)await fetchOrders();render();
   setInterval(async()=>{if(rider&&!document.hidden){await fetchOrders();if(online)alertNewOrders(available());render()}},5000);document.addEventListener("visibilitychange",async()=>{if(rider&&!document.hidden){await fetchOrders();if(online)alertNewOrders(available());render()}})})();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=12").catch(()=>{});
-</script></body></html>
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=13").catch(()=>{});
+</script><script src="push.js?v=1"></script></body></html>
