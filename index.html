@@ -22,7 +22,7 @@ nav button{flex:1;border:0;background:none;padding:10px 2px;font-weight:800;colo
 .card.new{border:3px solid #f0a202;background:#fffbe8;animation:newPulse 1s ease-in-out 6}@keyframes newPulse{0%,100%{box-shadow:0 0 0 0 rgba(240,162,2,.0)}50%{box-shadow:0 0 0 8px rgba(240,162,2,.45)}}.pill.new{background:#f0a202;color:#3a2700}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{background:#f2f8f3;border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-size:19px}
 [dir=rtl] input,[dir=rtl] select{text-align:right}
-</style></head><body>
+.gmap{width:100%;height:300px;border:0;border-radius:14px;display:block;margin-top:8px}.maplegend{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.maplegend span{background:#e8f5ee;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700}</style></head><body>
 <header><img src="icon-192.svg" alt="KHAN"><div style="flex:1;min-width:0"><h1>KHAN Rider 🛵</h1><small id="sub">Shopping Store KPK deliveries</small></div>
 <button id="adminBtn" onclick="location.href='https://ijalali347-crypto.github.io/KHAN-STORE/admin.html'" style="display:none;background:linear-gradient(135deg,#f7c948,#f0a202);color:#3a2700;border:2px solid #fff3c4;border-radius:999px;padding:8px 12px;font-weight:900;cursor:pointer;white-space:nowrap">👑 Admin</button><button id="langBtn" onclick="toggleLang()" style="border:0;border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer">اردو</button></header>
 <div class="wrap" id="app"></div>
@@ -142,11 +142,11 @@ const isMine=o=>o._mine||(rider&&(o.rider_phone===rider.phone||o.rider_name===ri
 const active=()=>orders.map(enrich).find(o=>isMine(o)&&["accepted","picked"].includes(o.rider_status)&&!["cancelled","delivered"].includes(o.status));
 const available=()=>active()?[]:orders.map(enrich).filter(o=>o.status==="packed"&&!o.rider_status&&!o._claiming&&o._away<=radius).sort((a,b)=>a._away-b._away);
 /* v11: live GPS sharing — only while an order is accepted/picked, stops + clears on delivered */
-let _geoWatch=null,_geoOrder=null,_geoLast=0,_geoOk=false,_geoErr=false;
+let _geoWatch=null,_geoOrder=null,_geoLast=0,_geoOk=false,_geoErr=false,_myLoc=null;
 function stopLocSharing(clear){if(_geoWatch!=null&&navigator.geolocation)navigator.geolocation.clearWatch(_geoWatch);_geoWatch=null;const oid=_geoOrder;_geoOrder=null;_geoOk=false;
  if(clear&&oid){const o=orders.find(x=>x.id===oid);if(o&&!o.demo)patchOrder(o,{rider_lat:null,rider_lng:null,rider_loc_at:null},"&rider_phone=eq."+encodeURIComponent(rider?rider.phone:""))}}
 function startLocSharing(o){if(!o||o.demo||!navigator.geolocation)return;if(_geoWatch!=null&&_geoOrder===o.id)return;stopLocSharing(false);_geoOrder=o.id;_geoErr=false;
- _geoWatch=navigator.geolocation.watchPosition(pos=>{_geoOk=true;_geoErr=false;const now=Date.now();if(now-_geoLast<8000)return;_geoLast=now;
+ _geoWatch=navigator.geolocation.watchPosition(pos=>{_myLoc=[+pos.coords.latitude.toFixed(6),+pos.coords.longitude.toFixed(6)];_geoOk=true;_geoErr=false;const now=Date.now();if(now-_geoLast<8000)return;_geoLast=now;
    const oo=orders.find(x=>x.id===_geoOrder);if(!oo||!["accepted","picked"].includes(oo.rider_status)){stopLocSharing(true);return}
    patchOrder(oo,{rider_lat:+pos.coords.latitude.toFixed(6),rider_lng:+pos.coords.longitude.toFixed(6),rider_loc_at:new Date().toISOString()},"&rider_phone=eq."+encodeURIComponent(rider?rider.phone:""))},
   err=>{_geoErr=true;_geoOk=false;render()},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}
@@ -192,9 +192,17 @@ try{window.matchMedia("(display-mode: standalone)").addEventListener("change",()
 if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(a=>{if(a&&a.length){try{localStorage.setItem("khanRiderInstalled","1")}catch(e){}render()}}).catch(()=>{})}
 window.installApp=async()=>{if(deferredInstall){const p=deferredInstall;deferredInstall=null;try{p.prompt();const c=await p.userChoice;if(c&&c.outcome==="accepted"){try{localStorage.setItem("khanRiderInstalled","1")}catch(e){}render();toast(T[lang].installDone);return}}catch(e){}render();return}
   toast("Chrome ⋮ → Install app")};
+function buyerPin(o){if(o.buyer_lat!=null&&o.buyer_lng!=null)return[+o.buyer_lat,+o.buyer_lng];const m=String(o.address||"").match(/📍\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);return m?[+m[1],+m[2]]:null}
+function cleanAddr(o){return String(o.address||"").replace(/\s*📍\s*-?\d+\.\d+,-?\d+\.\d+/g,"").trim()}
+function mapHtml(o){const p=o._pickup,pin=buyerPin(o),shopQ=p.shop+" "+p.area+" "+p.city,buyerQ=pin?pin[0]+","+pin[1]:(cleanAddr(o)+" "+(o.area||"")+" "+(o.city||"")),riderQ=_myLoc?_myLoc[0]+","+_myLoc[1]:(o.rider_lat!=null?o.rider_lat+","+o.rider_lng:shopQ);
+ const src="https://maps.google.com/maps?saddr="+encodeURIComponent(riderQ)+"&daddr="+encodeURIComponent(shopQ+" to:"+buyerQ)+"&output=embed";
+ const dir=q=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q);
+ return `<h3>🗺️ Google Map</h3><iframe id="riderMap" class="gmap" title="Google Map" loading="lazy" src="${src}"></iframe>
+ <div class="maplegend"><span>🛵 ${lang==="ur"?"آپ (رائیڈر)":"You (rider)"}</span><span>🏪 ${esc(p.shop)}</span><span>📍 ${pin?(lang==="ur"?"گاہک کا پن":"Customer pin"):(lang==="ur"?"گاہک کا پتہ (پن نہیں)":"Customer address (no pin)")}</span></div>
+ <div class="row"><a class="btn alt" style="text-align:center;text-decoration:none" target="_blank" href="${dir(shopQ)}">🏪 ${lang==="ur"?"دکان کا راستہ":"Directions to shop"}</a><a class="btn alt" style="text-align:center;text-decoration:none" target="_blank" href="${dir(buyerQ)}">📍 ${lang==="ur"?"گاہک کا راستہ":"Directions to customer"}</a></div>`}
 function routeHtml(o){const t=T[lang],p=o._pickup;return `<div class="route">
 <div class="stop"><i></i><b>${t.pickup}</b> ${(o.items||[]).some(i=>i.shopType==="restaurant"||String(i.category||"").startsWith("Food"))?'<span class="pill hot">🍔 Restaurant / ریستوران</span>':""}<br>${esc(p.shop)}<br><span class="muted">${esc(p.area)} ${esc(p.city)} • ${o._away} ${t.away}</span></div>
-<div class="stop drop"><i></i><b>${t.drop}</b><br>${esc(o.customer_name||"")} • ${esc(o.phone||"")}<br><span class="muted">${esc(o.address||"")}, ${esc(o.area||"")} ${esc(o.city||"")} • ${o._trip} ${t.trip}</span></div></div>
+<div class="stop drop"><i></i><b>${t.drop}</b><br>${esc(o.customer_name||"")} • ${esc(o.phone||"")}<br><span class="muted">${esc(cleanAddr(o))}, ${esc(o.area||"")} ${esc(o.city||"")} • ${o._trip} ${t.trip}${buyerPin(o)?" • 📍 Pin":""}</span></div></div>
 <p><b>${t.items}:</b> ${(o.items||[]).map(x=>esc(x.name)+" ×"+(x.qty||1)).join(", ")}<br>
 <b>${t.collect}:</b> ${rs(o.total)} &nbsp; <span class="pill hot">${t.earn100}: ${rs(o.rider_fee||RIDER_FEE)}</span></p>`}
 function render(){const t=T[lang];const ab=document.getElementById("adminBtn");if(ab){const show=!!(rider&&String(rider.email||"").toLowerCase()==="ijalali347@gmail.com");ab.style.display=show?"inline-flex":"none";ab.textContent=lang==="ur"?"👑 ایڈمن":"👑 Admin"}document.documentElement.lang=lang;document.documentElement.dir=lang==="ur"?"rtl":"ltr";
@@ -206,12 +214,12 @@ function render(){const t=T[lang];const ab=document.getElementById("adminBtn");i
    <label>${t.newPass}</label><input id="nPass" type="password" autocomplete="new-password" minlength="6" placeholder="••••••">
    <label>${t.confirmPass}</label><input id="nPass2" type="password" autocomplete="new-password" minlength="6" placeholder="••••••">
    <button class="btn" id="nBtn" onclick="submitNewPassword()">${t.setPass}</button></div>
-   <p class="muted" style="text-align:center">KHAN Rider v13 • Shopping Store KPK</p>`;return}
+   <p class="muted" style="text-align:center">KHAN Rider v14 • Shopping Store KPK</p>`;return}
   if(showForgot){$("app").innerHTML=`<div class="card"><h2>🔑 ${t.resetTitle}</h2><p class="muted">${t.resetNote}</p>${resetMsg?`<p style="color:#075c31;font-weight:800">${esc(resetMsg)}</p>`:""}
    <label>${t.email}</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com">
    <button class="btn" id="fBtn" onclick="sendReset()">${t.sendReset}</button>
    <button class="btn alt" onclick="closeForgot()">${t.backLogin}</button></div>
-   <p class="muted" style="text-align:center">KHAN Rider v13 • Shopping Store KPK</p>`;return}
+   <p class="muted" style="text-align:center">KHAN Rider v14 • Shopping Store KPK</p>`;return}
   if(!rider){$("app").innerHTML=`<div class="card"><h2>🛵 ${t.login}</h2>
   <label>${t.name}</label><input id="rName" autocomplete="name">
   <label>${t.phone}</label><input id="rPhone" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx">
@@ -221,7 +229,7 @@ function render(){const t=T[lang];const ab=document.getElementById("adminBtn");i
   <label>${t.vehicle}</label><select id="rVehicle"><option value="bike">🏍️ ${t.bike}</option><option value="cycle">🚲 ${t.cycle}</option><option value="car">🚗 ${t.car}</option></select>
   <button class="btn" onclick="doLogin()">${t.go}</button><button class="btn alt" onclick="openForgot()">🔑 ${t.forgot}</button><p class="muted">🔒 ${t.stay}</p>
   ${showInstall()?`<button class="btn alt" onclick="installApp()">${t.install}</button>`:""}</div>
-  <p class="muted" style="text-align:center">KHAN Rider v13 • Shopping Store KPK</p>`;return}
+  <p class="muted" style="text-align:center">KHAN Rider v14 • Shopping Store KPK</p>`;return}
   const act=active(),hist=orders.map(enrich).filter(o=>isMine(o)&&o.rider_status==="delivered");
   const today=hist.filter(o=>String(o.delivered_at||"").slice(0,10)===new Date().toISOString().slice(0,10));
   let h=`<div class="card"><div class="switch"><div><span class="dot ${online?"on":""}"></span> <b>${online?t.online:t.offline}</b><br><span class="muted">${esc(rider.name)} • ${esc(rider.area)}</span></div>
@@ -235,7 +243,7 @@ function render(){const t=T[lang];const ab=document.getElementById("adminBtn");i
     else if(!list.length)h+=`<div class="card">${t.none}</div>`;
     h+=list.map(o=>`<div class="card ${_newIds.has(o.id)?"new":""}">${_newIds.has(o.id)?`<span class="pill new">${t.newBadge}</span> `:""}<span class="pill">${t.shopReady}</span> ${o.demo?`<span class="pill hot">${t.demo}</span>`:""} <b>${esc(o.id)}</b>${routeHtml(o)}
     <button class="btn" ${act||o._claiming?"disabled":""} onclick="acceptOrder('${esc(o.id)}')">${o._claiming?t.claiming:t.accept}</button></div>`).join("")}
-  if(curTab==="mine"){h+=locBanner();h+=act?`<div class="card"><h3>${t.active} • ${esc(act.id)}</h3>${routeHtml(act)}
+  if(curTab==="mine"){h+=locBanner();h+=act?`<div class="card"><h3>${t.active} • ${esc(act.id)}</h3>${routeHtml(act)}${mapHtml(act)}
     <div class="row"><a class="btn alt" style="text-align:center;text-decoration:none" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(act.rider_status==="accepted"?act._pickup.shop+" "+act._pickup.area:(act.address||"")+" "+(act.area||""))}">${t.nav}</a>
     <a class="btn alt" style="text-align:center;text-decoration:none" href="tel:${esc(act.phone||"")}">${t.call}</a></div>
     ${act.rider_status==="accepted"?`<button class="btn" onclick="pickedUp()">${t.picked}</button>`:`<button class="btn" onclick="delivered()">${t.delivered}</button>`}</div>`
@@ -248,10 +256,10 @@ function render(){const t=T[lang];const ab=document.getElementById("adminBtn");i
   if(curTab==="me"){h+=`<div class="card"><h3>👤 ${esc(rider.name)}</h3><p>${esc(rider.phone)}<br>${esc(rider.email)}<br>${esc(rider.area)} • ${esc(rider.vehicle)}</p>
     ${showInstall()?`<button class="btn alt" onclick="installApp()">${t.install}</button>`:""}
     <button class="btn warn" onclick="logout()">${t.logout}</button></div>`}
-  h+=`<p class="muted" style="text-align:center">KHAN Rider v13 ${demoMode?"• Demo":"• Supabase ✅"}</p>`;
-  $("app").innerHTML=h}
+  h+=`<p class="muted" style="text-align:center">KHAN Rider v14 ${demoMode?"• Demo":"• Supabase ✅"}</p>`;
+  const _oldMap=document.getElementById("riderMap");$("app").innerHTML=h;const _newMap=document.getElementById("riderMap");if(_oldMap&&_newMap&&_oldMap.src===_newMap.src)_newMap.replaceWith(_oldMap)}
 handleRecovery();
 (async()=>{await refreshAuth();if(rider)await fetchOrders();render();
   setInterval(async()=>{if(rider&&!document.hidden){await fetchOrders();if(online)alertNewOrders(available());render()}},5000);document.addEventListener("visibilitychange",async()=>{if(rider&&!document.hidden){await fetchOrders();if(online)alertNewOrders(available());render()}})})();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=13").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=14").catch(()=>{});
 </script><script src="push.js?v=1"></script></body></html>
